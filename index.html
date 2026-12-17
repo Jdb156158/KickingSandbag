@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#35262f">
+<title>放学后 · 布袋不落地</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<main id="court" data-state="ready">
+  <div class="yard" aria-hidden="true"></div>
+  <canvas id="field" aria-label="第一人称操场，手会自动摆动绳子"></canvas>
+  <header class="mast">
+    <div class="brand"><span class="stamp" aria-hidden="true"><i class="bow"></i></span><strong>放学后</strong></div>
+    <div class="tools">
+      <button id="pause" class="square" type="button" aria-label="暂停" hidden>Ⅱ</button>
+      <button id="sound" class="square" type="button" aria-label="关闭音效"></button>
+    </div>
+  </header>
+  <div class="scores" hidden>
+    <div class="current"><span>连续踢起</span><output id="count">0</output></div>
+    <div class="best">最佳 <b id="best">0</b></div>
+  </div>
+  <div id="feedback" aria-hidden="true"></div>
+  <section id="welcome" class="panel">
+    <div class="ribbon" aria-hidden="true"><i class="bow"></i></div>
+    <h1>布袋不落地</h1>
+    <p>手会自动摆动。哪只脚亮起，就点哪只脚。</p>
+    <button id="start" type="button" class="primary" disabled>开始踢袋 <span aria-hidden="true">↗</span></button>
+  </section>
+  <div id="controls" hidden>
+    <button class="kick" id="left" type="button" aria-label="左脚踢袋" aria-describedby="cue">左脚</button>
+    <div id="timing"><span class="lamp"></span><span id="cue">看准下落</span></div>
+    <button class="kick" id="right" type="button" aria-label="右脚踢袋" aria-describedby="cue">右脚</button>
+  </div>
+  <section id="result" class="panel" hidden>
+    <div class="ribbon" aria-hidden="true"><i class="bow"></i></div>
+    <h2>布袋落地啦</h2>
+    <p id="summary"></p>
+    <button id="retry" type="button" class="primary">再踢一局 <span aria-hidden="true">↗</span></button>
+  </section>
+  <dialog id="paused">
+    <h2>歇一下</h2>
+    <button id="resume" type="button" class="primary">继续踢袋</button>
+    <button id="reset" type="button" class="quiet">重新开始</button>
+  </dialog>
+  <p id="load-error" class="panel" hidden>画面资源未加载完成。请刷新页面重试。</p>
+</main>
+<script src="./vendor/three.min.js"></script>
+<script src="./field-art.js"></script>
+<script src="./game.js"></script>
+</body>
+</html>
